@@ -1,7 +1,7 @@
 {
-  "versionCode": 96,
-  "versionName": "1.7.1",
-  "changelog": "✓ Обновлено главное меню.\n✓ Добавлена поддержка Google TV.\n✓ Исправлен конфликт при работе Gemini.\n\nДля доступа к всем функциям введите Freize ID.",
-  "changelog_en": "✓ Main menu updated.\n✓ Added support for Google TV.\n✓ Fixed a conflict occurring when using Gemini\n\nEnter your Freize ID to access all features.",
+  "versionCode": 98,
+  "versionName": "1.7.3",
+  "changelog": "✓ Обновлён MTP.\n✓ Добавлен тест загрузки видео.\n✓ Добавлены меню диагностики и предупреждение о конфликте с Private DNS.\n✓ Обновлён интерфейс и добавлена поддержка 16 KB страниц (Android 6.0+).\n\nДля доступа ко всем функциям введите Freize ID.",
+  "changelog_en": "✓ Updated MTP.\n✓ Added video loading test.\n✓ Added diagnostics menu and Private DNS conflict warning.\n✓ Updated UI and added 16 KB page support (Android 6.0+).\n\nEnter your Freize ID to access all features.",
   "apkUrl": "https://app.freize.net/updates/FreizeDNS-universal-release.apk"
 }
