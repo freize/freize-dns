@@ -1,6 +1,6 @@
 {
-  "versionCode": 98,
-  "versionName": "1.7.3",
-  "changelog": "✓ Обновлён MTP.\n✓ Добавлен тест загрузки видео.\n✓ Добавлены меню диагностики и предупреждение о конфликте с Private DNS.\n✓ Обновлён интерфейс и добавлена поддержка 16 KB страниц (Android 6.0+).\n\nДля доступа ко всем функциям введите Freize ID.",
+  "versionCode": 99,
+  "versionName": "1.7.4",
+  "changelog": "✓ Обновлён MTP, автообновление правил DNS и бэкап настроек.\n✓ Улучшен DPI: видеотест, свой список доменов и автоподбор.\n✓ Полноэкранная консоль, диагностика, Private DNS и Android TV.\n✓ Поддержка 16 KB страниц (Android 6.0+).\n\nДля доступа ко всем функциям введите Freize ID.",
   "apkUrl": "https://app.freize.net/updates/FreizeDNS-universal-release.apk"
 }
