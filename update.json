@@ -1,6 +1,7 @@
 {
-  "versionCode": 100,
-  "versionName": "1.7.5",
-  "changelog": "✓ Обновлён дизайн карточек недавних DNS-запросов.\n✓ Добавлен экспериментальный DNS-кэш в памяти с настройкой в разделе «Система».\n✓ Успокоена цветовая индикация блокировок в консоли и задержек в истории.\n\nДля доступа ко всем функциям введите Freize ID.",
+  "versionCode": 101,
+  "versionName": "1.8.0",
+  "changelog": "✓ Рефакторинг кода.\n✓ Умное управление сетями с поддержкой профилей LTE и Wi-Fi.\n✓ Управление локальными правилами блокировок и переадресаций.\n✓ Реструктуризация меню.\n✓ Бэккап настроек.\n✓ Отчёты об ошибках.\n✓ Новое меню приветствия.\n✓ Статусы в шторке.",
+  "changelog_en": "✓ Code refactoring.\n✓ Smart network management with LTE and Wi-Fi profile support.\n✓ Local block and redirect rules management.\n✓ Menu restructuring.\n✓ Settings backup.\n✓ Bug reports.\n✓ New welcome menu.\n✓ Notification shade statuses.",
   "apkUrl": "https://app.freize.net/updates/FreizeDNS-universal-release.apk"
 }
