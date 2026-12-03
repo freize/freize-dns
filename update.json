@@ -1,7 +1,6 @@
 {
-  "versionCode": 101,
-  "versionName": "1.8.0",
-  "changelog": "✓ Рефакторинг кода.\n✓ Умное управление сетями с поддержкой профилей LTE и Wi-Fi.\n✓ Управление локальными правилами блокировок и переадресаций.\n✓ Реструктуризация меню.\n✓ Бэккап настроек.\n✓ Отчёты об ошибках.\n✓ Новое меню приветствия.\n✓ Статусы в шторке.",
-  "changelog_en": "✓ Code refactoring.\n✓ Smart network management with LTE and Wi-Fi profile support.\n✓ Local block and redirect rules management.\n✓ Menu restructuring.\n✓ Settings backup.\n✓ Bug reports.\n✓ New welcome menu.\n✓ Notification shade statuses.",
+  "versionCode": 102,
+  "versionName": "1.8.1",
+  "changelog": "✓ Стандартные DNS-серверы заменены на публичные (по умолчанию Cloudflare и Google).\n✓ Расширен список готовых DoH-серверов: добавлены AdGuard, Quad9, Mullvad, Control D, CleanBrowsing и OpenDNS.\n✓ Поддержка deep link для быстрого добавления Freize ID (с автопроверкой при открытии).\n✓ Кнопка получения Freize ID в Telegram-боте и кнопка «Вставить» при первоначальной настройке.\n✓ Устранено кратковременное появление статуса «Сбой» в шторке при переключении LTE ↔ Wi-Fi.\n✓ Улучшена поддержка Android TV и навигации с пульта.",
   "apkUrl": "https://app.freize.net/updates/FreizeDNS-universal-release.apk"
 }
