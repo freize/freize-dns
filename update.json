@@ -2,5 +2,5 @@
   "versionCode": 103,
   "versionName": "1.8.2",
   "changelog": "✓ Совместимость с Play Защитой.\n✓ Автоисключения для приложений РФ.\n✓ Прямой запуск бота Telegram.\n✓ Улучшенный DNS-кэш.\n✓ Баг фиксы.",
-  "apkUrl": "https://app.freize.net/updates/FreizeDNS-universal-release.apk"
+  "apkUrl": "https://dns.freize.net/updates/FreizeDNS-universal-release.apk"
 }
