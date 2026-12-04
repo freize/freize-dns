@@ -1,7 +1,7 @@
 {
-  "versionCode": 103,
-  "versionName": "1.8.2",
-  "changelog": "✓ Совместимость с Play Защитой.\n✓ Автоисключения для приложений РФ.\n✓ Прямой запуск бота Telegram.\n✓ Улучшенный DNS-кэш.\n✓ Баг фиксы.",
-  "changelog_en": "✓ Google Play Protect compatibility.\n✓ Auto-exclusions for Russian apps.\n✓ Direct Telegram bot launch.\n✓ Improved DNS cache.\n✓ Bug fixes.",
+  "versionCode": 104,
+  "versionName": "1.8.3",
+  "changelog": "✓ Совместимость с Play Защитой.\n✓ Автоисключения для приложений РФ.\n✓ Прямой запуск бота Telegram.\n✓ Улучшенный DNS-кэш.\n✓ Поддержка IPv6.",
+  "changelog_en": "✓ Google Play Protect compatibility.\n✓ Auto-exclusions for Russian apps.\n✓ Direct Telegram bot launch.\n✓ Improved DNS cache.\n✓ IPv6 support.",
   "apkUrl": "https://dns.freize.net/updates/FreizeDNS-universal-release.apk"
 }
