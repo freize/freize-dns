@@ -1,7 +1,7 @@
 {
-  "versionCode": 102,
-  "versionName": "1.8.1",
-  "changelog": "✓ Стандартные DNS-серверы заменены на публичные (по умолчанию Cloudflare и Google).\n✓ Расширен список готовых DoH-серверов: добавлены AdGuard, Quad9, Mullvad, Control D, CleanBrowsing и OpenDNS.\n✓ Поддержка deep link для быстрого добавления Freize ID (с автопроверкой при открытии).\n✓ Кнопка получения Freize ID в Telegram-боте и кнопка «Вставить» при первоначальной настройке.\n✓ Устранено кратковременное появление статуса «Сбой» в шторке при переключении LTE ↔ Wi-Fi.\n✓ Улучшена поддержка Android TV и навигации с пульта.",
-  "changelog_en": "✓ Replaced default DNS servers with public resolvers (Cloudflare and Google by default).\n✓ Expanded preset DoH servers list: added AdGuard, Quad9, Mullvad, Control D, CleanBrowsing, and OpenDNS.\n✓ Added deep link support for quick Freize ID setup (with automatic verification).\n✓ Added Telegram bot link to get a Freize ID and a Paste button during onboarding.\n✓ Fixed brief \"Failing\" status in the notification shade when switching between LTE and Wi-Fi.\n✓ Improved Android TV and D-pad remote navigation support.",
+  "versionCode": 103,
+  "versionName": "1.8.2",
+  "changelog": "✓ Совместимость с Play Защитой.\n✓ Автоисключения для приложений РФ.\n✓ Прямой запуск бота Telegram.\n✓ Улучшенный DNS-кэш.\n✓ Баг фиксы.",
+  "changelog_en": "✓ Google Play Protect compatibility.\n✓ Auto-exclusions for Russian apps.\n✓ Direct Telegram bot launch.\n✓ Improved DNS cache.\n✓ Bug fixes.",
   "apkUrl": "https://app.freize.net/updates/FreizeDNS-universal-release.apk"
 }
