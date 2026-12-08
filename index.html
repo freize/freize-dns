@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreizeDNS — Secure DNS Client</title>
+    <meta name="description" content="A modern, secure, and customizable DNS-over-HTTPS client for Android smartphones, tablets, and Android TV. Encrypt DNS queries, filter apps with a built-in firewall, and block IPv6 leaks without root.">
+    <meta name="theme-color" content="#050b14">
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://app.freize.net/">
+    <meta property="og:title" content="FreizeDNS — Secure DNS Client for Android &amp; Android TV">
+    <meta property="og:description" content="Encrypted DNS-over-HTTPS (DoH), built-in firewall, IPv6 leak protection, and Android TV support — no root required.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="FreizeDNS — Secure DNS Client for Android &amp; Android TV">
+    <meta name="twitter:description" content="Encrypted DNS-over-HTTPS (DoH), built-in firewall, IPv6 leak protection, and Android TV support — no root required.">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        orbitron: ['Orbitron', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#050b14',
+                        glass: 'rgba(17, 25, 40, 0.75)',
+                        glassBorder: 'rgba(255, 255, 255, 0.125)',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'pulse-slow': 'pulseSlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        pulseSlow: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '.5' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050b14;
+        }
+
+        .glass-card {
+            background: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #0284c7 0%, #3b82f6 100%);
+            background-size: 200% auto;
+            transition: 0.5s;
+        }
+
+        .btn-gradient:hover {
+            background-position: right center;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .heading-display {
+            font-family: 'Orbitron', 'Inter', sans-serif;
+        }
+
+        html[lang="ru"] .heading-display {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.01em;
+        }
+
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+
+        /* Language switcher */
+        .lang-btn {
+            color: #cbd5e1;
+            transition: all .2s ease;
+            border-radius: .5rem;
+            padding: .375rem .75rem;
+            font-weight: 600;
+        }
+        .lang-btn:hover {
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+        }
+        .lang-btn.active {
+            background: rgba(6, 182, 212, 0.25);
+            color: #67e8f9;
+            box-shadow: 0 0 10px rgba(6,182,212,0.25);
+        }
+
+        /* Clean horizontal scrollbar for screenshot album */
+        .gallery-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(6, 182, 212, 0.4) rgba(255, 255, 255, 0.05);
+        }
+        .gallery-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+        .gallery-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 999px;
+        }
+        .gallery-scroll::-webkit-scrollbar-thumb {
+            background: rgba(6, 182, 212, 0.4);
+            border-radius: 999px;
+        }
+        .gallery-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(6, 182, 212, 0.7);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-200 font-sans relative overflow-x-hidden selection:bg-cyan-500 selection:text-white">
+
+    <!-- Animated Background -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-cyan-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-blue-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-indigo-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Language switcher -->
+    <div class="fixed top-4 right-4 z-40 glass-card rounded-xl p-1 flex items-center gap-1 text-xs">
+        <button type="button" data-lang="en" class="lang-btn">EN</button>
+        <button type="button" data-lang="ru" class="lang-btn">RU</button>
+    </div>
+
+    <!-- Main wrapper -->
+    <div class="relative z-10 min-h-screen flex items-center justify-center px-4 py-12">
+        <div class="container mx-auto relative w-full max-w-3xl">
+
+            <!-- Glassmorphism Card -->
+            <div class="glass-card rounded-3xl p-8 sm:p-12 animate-fade-in-up">
+
+                <!-- Header -->
+                <div class="text-center mb-8">
+                    <div class="mx-auto w-16 h-16 bg-gradient-to-tr from-cyan-500/20 to-blue-500/20 rounded-2xl flex items-center justify-center mb-6 border border-white/10 shadow-[0_0_15px_rgba(6,182,212,0.15)] opacity-0 animate-fade-in-up delay-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                        </svg>
+                    </div>
+
+                    <h1 class="font-orbitron font-bold text-4xl sm:text-5xl tracking-wide mb-2 text-gradient opacity-0 animate-fade-in-up delay-200">
+                        FreizeDNS
+                    </h1>
+                    <h2 class="text-cyan-400 font-semibold uppercase tracking-[0.2em] text-xs sm:text-sm mb-6 opacity-0 animate-fade-in-up delay-200"
+                        data-en="Secure DNS Client for Android & Android TV"
+                        data-ru="Защищённый DNS-клиент для Android и Android TV">
+                        Secure DNS Client for Android &amp; Android TV
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl mx-auto opacity-0 animate-fade-in-up delay-300"
+                       data-en="A modern, secure, and highly customizable DNS client designed for Android smartphones, tablets, and Android TV. FreizeDNS empowers you to take full control of your internet privacy by encrypting your DNS queries, blocking unwanted traffic with a built-in firewall, and preventing IPv6 leaks. Seamlessly manage custom routing rules in real time, block malicious domains using local lists, and enjoy a safer, unrestricted web experience—whether you're on cellular data, public Wi-Fi, or a wide-screen TV."
+                       data-ru="Современный, безопасный и гибко настраиваемый DNS-клиент для смартфонов, планшетов и Android TV. FreizeDNS даёт вам полный контроль над приватностью в интернете: шифрует DNS-запросы, фильтрует доступ приложений через встроенный фаервол и защищает от утечек IPv6. Управляйте правилами маршрутизации в реальном времени, блокируйте вредоносные домены с помощью локальных списков и пользуйтесь безопасным интернетом без ограничений — в мобильной сети, в общественном Wi-Fi и на большом экране.">
+                        A modern, secure, and highly customizable DNS client designed for Android smartphones, tablets, and Android TV. FreizeDNS empowers you to take full control of your internet privacy by encrypting your DNS queries, blocking unwanted traffic with a built-in firewall, and preventing IPv6 leaks. Seamlessly manage custom routing rules in real time, block malicious domains using local lists, and enjoy a safer, unrestricted web experience—whether you're on cellular data, public Wi-Fi, or a wide-screen TV.
+                    </p>
+
+                    <!-- Badges -->
+                    <div class="flex flex-wrap justify-center gap-3 mt-6 opacity-0 animate-fade-in-up delay-300">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-white/5 border border-white/10 text-slate-300">
+                            <svg class="w-3.5 h-3.5 mr-1.5 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" /></svg>
+                            <span id="app-version-text">Latest release</span>
+                        </span>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-white/5 border border-white/10 text-slate-300">
+                            <svg class="w-3.5 h-3.5 mr-1.5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                            Android 6.0+
+                        </span>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-white/5 border border-white/10 text-slate-300">
+                            <svg class="w-3.5 h-3.5 mr-1.5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                            Android TV / Google TV
+                        </span>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-white/5 border border-white/10 text-slate-300">
+                            <svg class="w-3.5 h-3.5 mr-1.5 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                            <span data-en="No Root Required" data-ru="Root не требуется">No Root Required</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10 opacity-0 animate-fade-in-up delay-400">
+                    <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
+                        <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        <span class="text-sm text-slate-300" data-en="Encrypted DoH protocol" data-ru="Зашифрованный протокол DoH">Encrypted DoH protocol</span>
+                    </div>
+                    <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
+                        <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        <span class="text-sm text-slate-300" data-en="Android TV & Google TV support" data-ru="Поддержка Android TV и Google TV">Android TV &amp; Google TV support</span>
+                    </div>
+                    <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
+                        <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        <span class="text-sm text-slate-300" data-en="Adaptive UI for wide screens" data-ru="Адаптивный интерфейс под широкие экраны">Adaptive UI for wide screens</span>
+                    </div>
+                    <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
+                        <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        <span class="text-sm text-slate-300" data-en="Built-in firewall & app exclusions" data-ru="Встроенный фаервол и исключения приложений">Built-in firewall &amp; app exclusions</span>
+                    </div>
+                    <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
+                        <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        <span class="text-sm text-slate-300" data-en="IPv6 blocking & leak protection" data-ru="Блокировка IPv6 и защита от утечек">IPv6 blocking &amp; leak protection</span>
+                    </div>
+                    <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
+                        <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        <span class="text-sm text-slate-300" data-en="Smart switch for trusted Wi-Fi" data-ru="Умное переключение для доверенного Wi-Fi">Smart switch for trusted Wi-Fi</span>
+                    </div>
+                    <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
+                        <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        <span class="text-sm text-slate-300" data-en="Support for authorization" data-ru="Поддержка авторизации">Support for authorization</span>
+                    </div>
+                    <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
+                        <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        <span class="text-sm text-slate-300" data-en="Local processing of DNS lists" data-ru="Локальная обработка DNS-списков">Local processing of DNS lists</span>
+                    </div>
+                    <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
+                        <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        <span class="text-sm text-slate-300" data-en="Automatic update checks" data-ru="Автоматическая проверка обновлений">Automatic update checks</span>
+                    </div>
+                    <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
+                        <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        <span class="text-sm text-slate-300" data-en="English & Russian languages" data-ru="Английский и русский языки">English &amp; Russian languages</span>
+                    </div>
+                </div>
+
+                <!-- Screenshots Album (loaded from /screenshot/list.json) -->
+                <div id="screenshots-section" class="hidden mb-10 opacity-0 animate-fade-in-up delay-400">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-cyan-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <h3 class="heading-display text-base sm:text-lg font-semibold text-slate-200"
+                                data-en="Screenshots"
+                                data-ru="Скриншоты">
+                                Screenshots
+                            </h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="scrollGallery(-1)" aria-label="Previous" class="w-8 h-8 rounded-xl bg-white/5 border border-white/10 hover:bg-cyan-500/20 hover:border-cyan-500/40 text-slate-300 hover:text-cyan-300 flex items-center justify-center transition-colors">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <button type="button" onclick="scrollGallery(1)" aria-label="Next" class="w-8 h-8 rounded-xl bg-white/5 border border-white/10 hover:bg-cyan-500/20 hover:border-cyan-500/40 text-slate-300 hover:text-cyan-300 flex items-center justify-center transition-colors">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="screenshots-track" class="gallery-scroll flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory scroll-smooth"></div>
+                </div>
+
+                <!-- Latest Changes (from /update-ng.json) -->
+                <div id="changelog-section" class="hidden mb-10 opacity-0 animate-fade-in-up delay-400">
+                    <div class="bg-white/5 border border-cyan-500/20 rounded-2xl p-5 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-cyan-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                                <h3 class="heading-display text-base font-semibold text-slate-200"
+                                    data-en="What's New"
+                                    data-ru="Последние изменения">
+                                    What's New
+                                </h3>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="changelog-date-badge" class="hidden text-xs text-slate-400"></span>
+                                <span id="changelog-version-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"></span>
+                            </div>
+                        </div>
+                        <ul id="app-changelog-list" class="space-y-2 text-sm text-slate-300 leading-relaxed"></ul>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex justify-end">
+                            <a href="https://github.com/freize/freize-dns/releases" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-400 hover:text-cyan-300 transition-colors">
+                                <span data-en="All releases on GitHub" data-ru="Все релизы на GitHub">All releases on GitHub</span>
+                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ -->
+                <div class="mb-10 opacity-0 animate-fade-in-up delay-400">
+                    <h3 class="heading-display text-lg font-semibold text-slate-200 mb-4 text-center"
+                        data-en="Frequently Asked Questions"
+                        data-ru="Часто задаваемые вопросы">
+                        Frequently Asked Questions
+                    </h3>
+                    <div class="space-y-3">
+                        <details class="group bg-white/5 border border-white/5 rounded-xl [&_summary::-webkit-details-marker]:hidden">
+                            <summary class="flex cursor-pointer items-center justify-between p-4 text-sm font-medium text-slate-200 hover:text-cyan-400 transition-colors">
+                                <span data-en="Do I need a rooted device?" data-ru="Нужен ли рут на устройстве?">Do I need a rooted device?</span>
+                                <svg class="w-5 h-5 transition-transform duration-300 group-open:-rotate-180 text-slate-400 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </summary>
+                            <div class="px-4 pb-4 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3"
+                                 data-en="No, FreizeDNS uses Android's local VPN service API to route DNS queries without requiring root access. It's completely safe and works out of the box on standard devices."
+                                 data-ru="Нет. FreizeDNS использует API локального VPN-сервиса Android для маршрутизации DNS-запросов без прав root. Это полностью безопасно и работает «из коробки» на обычных устройствах.">
+                                No, FreizeDNS uses Android's local VPN service API to route DNS queries without requiring root access. It's completely safe and works out of the box on standard devices.
+                            </div>
+                        </details>
+
+                        <details class="group bg-white/5 border border-white/5 rounded-xl [&_summary::-webkit-details-marker]:hidden">
+                            <summary class="flex cursor-pointer items-center justify-between p-4 text-sm font-medium text-slate-200 hover:text-cyan-400 transition-colors">
+                                <span data-en="Why does Android show a VPN icon when FreizeDNS is active?" data-ru="Почему на экране появляется значок VPN?">Why does Android show a VPN icon when FreizeDNS is active?</span>
+                                <svg class="w-5 h-5 transition-transform duration-300 group-open:-rotate-180 text-slate-400 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </summary>
+                            <div class="px-4 pb-4 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3"
+                                 data-en="Android requires apps to create a local VPN interface in order to intercept DNS requests, block IPv6 leaks, and run the built-in firewall without root. Your regular traffic is not routed through a remote VPN server—only your DNS queries are encrypted."
+                                 data-ru="Android требует создавать локальный VPN-интерфейс, чтобы перехватывать DNS-запросы, блокировать IPv6 и фильтровать трафик фаерволом без root-прав. Ваш обычный трафик не отправляется на сторонние VPN-серверы — шифруются только DNS-запросы.">
+                                Android requires apps to create a local VPN interface in order to intercept DNS requests, block IPv6 leaks, and run the built-in firewall without root. Your regular traffic is not routed through a remote VPN server—only your DNS queries are encrypted.
+                            </div>
+                        </details>
+
+                        <details class="group bg-white/5 border border-white/5 rounded-xl [&_summary::-webkit-details-marker]:hidden">
+                            <summary class="flex cursor-pointer items-center justify-between p-4 text-sm font-medium text-slate-200 hover:text-cyan-400 transition-colors">
+                                <span data-en="How do I install FreizeDNS on Android TV or Google TV?" data-ru="Как установить FreizeDNS на Android TV или Google TV?">How do I install FreizeDNS on Android TV or Google TV?</span>
+                                <svg class="w-5 h-5 transition-transform duration-300 group-open:-rotate-180 text-slate-400 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </summary>
+                            <div class="px-4 pb-4 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3"
+                                 data-en="Download the Universal APK (or ARM32 for older TV boxes) and transfer it to your TV via a USB drive, Send Files to TV, or a TV browser/Downloader app. The interface automatically adapts to wide screens and remote control navigation."
+                                 data-ru="Скачайте Universal APK (или ARM32 для старых ТВ-приставок) и перенесите файл на телевизор через флешку, приложение Send Files to TV или браузер/Downloader на ТВ. Интерфейс автоматически подстраивается под широкий экран и управление с пульта.">
+                                Download the Universal APK (or ARM32 for older TV boxes) and transfer it to your TV via a USB drive, Send Files to TV, or a TV browser/Downloader app. The interface automatically adapts to wide screens and remote control navigation.
+                            </div>
+                        </details>
+
+                        <details class="group bg-white/5 border border-white/5 rounded-xl [&_summary::-webkit-details-marker]:hidden">
+                            <summary class="flex cursor-pointer items-center justify-between p-4 text-sm font-medium text-slate-200 hover:text-cyan-400 transition-colors">
+                                <span data-en="Which APK architecture should I download?" data-ru="Какую архитектуру APK выбрать?">Which APK architecture should I download?</span>
+                                <svg class="w-5 h-5 transition-transform duration-300 group-open:-rotate-180 text-slate-400 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </summary>
+                            <div class="px-4 pb-4 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3"
+                                 data-en="If you are unsure, choose Universal—it works on all Android devices. For a smaller file size, pick ARM64 (v8a) for modern phones and tablets, ARM32 (v7a) for older phones and budget TV boxes, or x86_64 for PC emulators."
+                                 data-ru="Если сомневаетесь — выбирайте Universal, она подходит для любых устройств. Для меньшего размера файла выберите ARM64 (v8a) для современных смартфонов и планшетов, ARM32 (v7a) для старых телефонов и бюджетных ТВ-приставок, либо x86_64 для эмуляторов на ПК.">
+                                If you are unsure, choose Universal—it works on all Android devices. For a smaller file size, pick ARM64 (v8a) for modern phones and tablets, ARM32 (v7a) for older phones and budget TV boxes, or x86_64 for PC emulators.
+                            </div>
+                        </details>
+
+                        <details class="group bg-white/5 border border-white/5 rounded-xl [&_summary::-webkit-details-marker]:hidden">
+                            <summary class="flex cursor-pointer items-center justify-between p-4 text-sm font-medium text-slate-200 hover:text-cyan-400 transition-colors">
+                                <span data-en="What is Freize ID and is it required?" data-ru="Зачем нужен Freize ID и обязателен ли он?">What is Freize ID and is it required?</span>
+                                <svg class="w-5 h-5 transition-transform duration-300 group-open:-rotate-180 text-slate-400 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </summary>
+                            <div class="px-4 pb-4 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3"
+                                 data-en="Basic encrypted DNS protection works immediately without an account. Entering your Freize ID unlocks all additional features and personalized server settings."
+                                 data-ru="Базовая защита DNS работает сразу без регистрации. Ввод Freize ID открывает доступ ко всем дополнительным функциям и персональным настройкам.">
+                                Basic encrypted DNS protection works immediately without an account. Entering your Freize ID unlocks all additional features and personalized server settings.
+                            </div>
+                        </details>
+
+                        <details class="group bg-white/5 border border-white/5 rounded-xl [&_summary::-webkit-details-marker]:hidden">
+                            <summary class="flex cursor-pointer items-center justify-between p-4 text-sm font-medium text-slate-200 hover:text-cyan-400 transition-colors">
+                                <span data-en="Can I exclude specific apps or home Wi-Fi networks?" data-ru="Можно ли добавить приложения или домашний Wi-Fi в исключения?">Can I exclude specific apps or home Wi-Fi networks?</span>
+                                <svg class="w-5 h-5 transition-transform duration-300 group-open:-rotate-180 text-slate-400 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </summary>
+                            <div class="px-4 pb-4 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3"
+                                 data-en="Yes. The built-in firewall lets you control internet access per app or exclude apps from DNS filtering, and Trusted Wi-Fi automatically pauses FreizeDNS when you connect to your home network."
+                                 data-ru="Да. Встроенный фаервол позволяет ограничивать доступ в сеть для выбранных приложений или исключать их из фильтрации, а функция доверенного Wi-Fi автоматически приостанавливает работу при подключении к вашей домашней сети.">
+                                Yes. The built-in firewall lets you control internet access per app or exclude apps from DNS filtering, and Trusted Wi-Fi automatically pauses FreizeDNS when you connect to your home network.
+                            </div>
+                        </details>
+
+                        <details class="group bg-white/5 border border-white/5 rounded-xl [&_summary::-webkit-details-marker]:hidden">
+                            <summary class="flex cursor-pointer items-center justify-between p-4 text-sm font-medium text-slate-200 hover:text-cyan-400 transition-colors">
+                                <span data-en="How does it affect battery life?" data-ru="Как это влияет на расход батареи?">How does it affect battery life?</span>
+                                <svg class="w-5 h-5 transition-transform duration-300 group-open:-rotate-180 text-slate-400 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </summary>
+                            <div class="px-4 pb-4 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3"
+                                 data-en="The application is highly optimized and written natively. It consumes a negligible amount of battery and runs efficiently in the background."
+                                 data-ru="Приложение тщательно оптимизировано и написано нативно. Оно потребляет минимум заряда и эффективно работает в фоне.">
+                                The application is highly optimized and written natively. It consumes a negligible amount of battery and runs efficiently in the background.
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="opacity-0 animate-fade-in-up delay-400">
+                    <button type="button" onclick="openModal()" class="btn-gradient heading-display group relative flex items-center justify-center w-full py-4 px-6 rounded-2xl text-white font-semibold tracking-wide border border-white/20 transform hover:-translate-y-1 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-3 text-white group-hover:animate-bounce flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        <span id="cta-download-label">Download FreizeDNS</span>
+                    </button>
+
+                    <!-- Direct quick download for detected Android architecture -->
+                    <div id="quick-download-wrap" class="hidden mt-3 text-center">
+                        <a id="quick-download-link" href="https://github.com/freize/freize-dns/releases/latest/download/FreizeDNS-universal-release.apk" class="inline-flex items-center gap-1.5 text-xs text-cyan-300/90 hover:text-cyan-200 transition-colors">
+                            <span id="quick-download-text"></span>
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 4v11"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="mt-8 text-center opacity-0 animate-fade-in-up delay-400">
+                    <p class="text-xs text-slate-500 font-medium tracking-wider">
+                        <span data-en="POWERED BY" data-ru="РАБОТАЕТ НА">POWERED BY</span>
+                        <span class="text-slate-400">FREIZE.NET</span>
+                        <span data-en="INFRASTRUCTURE" data-ru="ИНФРАСТРУКТУРЕ">INFRASTRUCTURE</span>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 flex items-center justify-center px-4 opacity-0 pointer-events-none transition-opacity duration-300 bg-black/60 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl w-full max-w-sm p-6 transform scale-95 transition-transform duration-300" id="modalContent">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modal-title" class="heading-display font-bold text-lg text-slate-200"
+                    data-en="Select Architecture"
+                    data-ru="Выберите архитектуру">
+                    Select Architecture
+                </h3>
+                <button type="button" onclick="closeModal()" aria-label="Close" class="text-slate-400 hover:text-white transition-colors bg-white/5 hover:bg-white/10 p-2 rounded-xl">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Detected Device Info Banner -->
+            <div id="device-detect-banner" class="hidden mb-4 px-3 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-xs text-cyan-200 flex items-center gap-2">
+                <svg class="w-4 h-4 text-cyan-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                <span id="device-detect-text"></span>
+            </div>
+
+            <div class="space-y-3" id="arch-links-container">
+                <a id="universal-apk-link" data-arch="universal" data-filename="FreizeDNS-universal-release.apk" href="https://github.com/freize/freize-dns/releases/latest/download/FreizeDNS-universal-release.apk" class="arch-link flex justify-between items-center gap-2 w-full p-3 px-4 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors group">
+                    <div class="flex flex-col">
+                        <span class="arch-title font-medium text-sm text-slate-200" data-en="Universal" data-ru="Универсальная">Universal</span>
+                        <span class="arch-size hidden text-[11px] text-slate-400 mt-0.5"></span>
+                    </div>
+                    <span class="arch-sub text-xs text-slate-400" data-en="All devices" data-ru="Все устройства">All devices</span>
+                    <span class="arch-badge hidden text-[10px] uppercase tracking-wider font-bold bg-cyan-500 text-white px-2 py-1 rounded-lg flex-shrink-0"></span>
+                </a>
+                <a data-arch="arm64" data-filename="FreizeDNS-arm64-v8a-release.apk" href="https://github.com/freize/freize-dns/releases/latest/download/FreizeDNS-arm64-v8a-release.apk" class="arch-link flex justify-between items-center gap-2 w-full p-3 px-4 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors group">
+                    <div class="flex flex-col">
+                        <span class="arch-title font-medium text-sm text-slate-200">ARM64 (v8a)</span>
+                        <span class="arch-size hidden text-[11px] text-slate-400 mt-0.5"></span>
+                    </div>
+                    <span class="arch-sub text-xs text-slate-400" data-en="Modern phones" data-ru="Современные телефоны">Modern phones</span>
+                    <span class="arch-badge hidden text-[10px] uppercase tracking-wider font-bold bg-cyan-500 text-white px-2 py-1 rounded-lg flex-shrink-0"></span>
+                </a>
+                <a data-arch="arm32" data-filename="FreizeDNS-armeabi-v7a-release.apk" href="https://github.com/freize/freize-dns/releases/latest/download/FreizeDNS-armeabi-v7a-release.apk" class="arch-link flex justify-between items-center gap-2 w-full p-3 px-4 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors group">
+                    <div class="flex flex-col">
+                        <span class="arch-title font-medium text-sm text-slate-200">ARM32 (v7a)</span>
+                        <span class="arch-size hidden text-[11px] text-slate-400 mt-0.5"></span>
+                    </div>
+                    <span class="arch-sub text-xs text-slate-400" data-en="Older phones & TV" data-ru="Старые телефоны и ТВ">Older phones &amp; TV</span>
+                    <span class="arch-badge hidden text-[10px] uppercase tracking-wider font-bold bg-cyan-500 text-white px-2 py-1 rounded-lg flex-shrink-0"></span>
+                </a>
+                <a data-arch="x86_64" data-filename="FreizeDNS-x86_64-release.apk" href="https://github.com/freize/freize-dns/releases/latest/download/FreizeDNS-x86_64-release.apk" class="arch-link flex justify-between items-center gap-2 w-full p-3 px-4 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors group">
+                    <div class="flex flex-col">
+                        <span class="arch-title font-medium text-sm text-slate-200">x86_64</span>
+                        <span class="arch-size hidden text-[11px] text-slate-400 mt-0.5"></span>
+                    </div>
+                    <span class="arch-sub text-xs text-slate-400" data-en="Emulators / PC" data-ru="Эмуляторы / ПК">Emulators / PC</span>
+                    <span class="arch-badge hidden text-[10px] uppercase tracking-wider font-bold bg-cyan-500 text-white px-2 py-1 rounded-lg flex-shrink-0"></span>
+                </a>
+                <a data-arch="x86" data-filename="FreizeDNS-x86-release.apk" href="https://github.com/freize/freize-dns/releases/latest/download/FreizeDNS-x86-release.apk" class="arch-link flex justify-between items-center gap-2 w-full p-3 px-4 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors group">
+                    <div class="flex flex-col">
+                        <span class="arch-title font-medium text-sm text-slate-200">x86</span>
+                        <span class="arch-size hidden text-[11px] text-slate-400 mt-0.5"></span>
+                    </div>
+                    <span class="arch-sub text-xs text-slate-400" data-en="Old Emulators" data-ru="Старые эмуляторы">Old Emulators</span>
+                    <span class="arch-badge hidden text-[10px] uppercase tracking-wider font-bold bg-cyan-500 text-white px-2 py-1 rounded-lg flex-shrink-0"></span>
+                </a>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 text-center">
+                <a href="https://github.com/freize/freize-dns/releases" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-400 hover:text-cyan-300 transition-colors">
+                    <span data-en="View all releases on GitHub" data-ru="Все релизы на GitHub">View all releases on GitHub</span> →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screenshot Lightbox Modal -->
+    <div id="lightboxModal" role="dialog" aria-modal="true" aria-label="Screenshot viewer" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 opacity-0 pointer-events-none transition-opacity duration-300 bg-black/85 backdrop-blur-md">
+        <button type="button" onclick="closeLightbox()" aria-label="Close" class="fixed top-4 right-4 z-10 w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-white flex items-center justify-center transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <button type="button" id="lightbox-prev" onclick="stepLightbox(-1)" aria-label="Previous" class="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-2xl bg-white/10 hover:bg-cyan-500/30 border border-white/10 text-white flex items-center justify-center transition-colors">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <div class="relative max-w-5xl max-h-[85vh] flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="Screenshot" class="max-w-full max-h-[80vh] w-auto h-auto rounded-2xl border border-white/15 shadow-[0_0_40px_rgba(6,182,212,0.2)] object-contain select-none">
+            <div id="lightbox-counter" class="mt-3 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-medium text-slate-300"></div>
+        </div>
+
+        <button type="button" id="lightbox-next" onclick="stepLightbox(1)" aria-label="Next" class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-2xl bg-white/10 hover:bg-cyan-500/30 border border-white/10 text-white flex items-center justify-center transition-colors">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+    </div>
+
+    <script>
+        /* ---------- Constants & Fallback ---------- */
+        const GITHUB_REPO = 'freize/freize-dns';
+        const DEFAULT_RELEASES_BASE_URL = `https://github.com/${GITHUB_REPO}/releases/latest/download/`;
+
+        const FALLBACK_UPDATE_DATA = {
+            versionCode: 109,
+            versionName: "1.8.8",
+            changelog: "✓ Исправления найденных багов связанных с адресацией CF.",
+            changelog_en: "✓ Fixes for identified bugs related to CF addressing.",
+            apkUrl: `https://github.com/${GITHUB_REPO}/releases/download/v1.8.8/FreizeDNS-universal-release.apk`
+        };
+
+        /* ---------- Download Modal ---------- */
+        const modal = document.getElementById('downloadModal');
+        const modalContent = document.getElementById('modalContent');
+        let lastFocusedElement = null;
+
+        function openModal() {
+            lastFocusedElement = document.activeElement;
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            document.body.classList.remove('overflow-hidden');
+            if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                lastFocusedElement.focus();
+            }
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        /* ---------- Screenshot Album & Lightbox ---------- */
+        const SCREENSHOT_DIR = '/screenshot/';
+        const IMAGE_EXT_RE = /\.(png|jpe?g|webp|gif|avif)$/i;
+
+        let screenshotUrls = [];
+        let lightboxIndex = 0;
+        let touchStartX = 0;
+
+        const screenshotsSection = document.getElementById('screenshots-section');
+        const screenshotsTrack = document.getElementById('screenshots-track');
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+
+        function normalizeScreenshotUrl(item) {
+            if (typeof item !== 'string') return null;
+            const clean = item.trim();
+            if (!clean || !IMAGE_EXT_RE.test(clean.split('?')[0])) return null;
+            if (/^(https?:)?\//i.test(clean)) return clean;
+            return SCREENSHOT_DIR + clean.replace(/^\.\//, '');
+        }
+
+        async function loadScreenshots() {
+            if (window.location.protocol === 'file:') return;
+
+            let urls = [];
+            try {
+                const res = await fetch(SCREENSHOT_DIR + 'list.json', { cache: 'no-cache' });
+                if (res.ok) {
+                    const list = await res.json();
+                    if (Array.isArray(list)) {
+                        urls = list.map(normalizeScreenshotUrl).filter(Boolean);
+                    }
+                }
+            } catch (e) {}
+
+            screenshotUrls = [...new Set(urls)].sort((a, b) =>
+                a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
+            );
+
+            renderScreenshots();
+        }
+
+        function renderScreenshots() {
+            if (!screenshotUrls.length) {
+                screenshotsSection.classList.add('hidden');
+                return;
+            }
+
+            screenshotsTrack.innerHTML = '';
+
+            screenshotUrls.forEach((url, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'group relative flex-shrink-0 snap-start rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-cyan-400/50 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400/60';
+                btn.onclick = () => openLightbox(idx);
+
+                const img = document.createElement('img');
+                img.src = url;
+                img.alt = `FreizeDNS screenshot ${idx + 1}`;
+                img.loading = 'lazy';
+                img.className = 'h-56 sm:h-64 w-auto max-w-[82vw] object-cover transition-transform duration-500 group-hover:scale-105';
+
+                const overlay = document.createElement('div');
+                overlay.className = 'absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-2.5';
+                overlay.innerHTML = '<span class="w-8 h-8 rounded-xl bg-black/60 backdrop-blur-sm border border-white/15 text-cyan-300 flex items-center justify-center"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"/></svg></span>';
+
+                btn.appendChild(img);
+                btn.appendChild(overlay);
+                screenshotsTrack.appendChild(btn);
+            });
+
+            screenshotsSection.classList.remove('hidden');
+        }
+
+        function scrollGallery(direction) {
+            const step = Math.max(260, screenshotsTrack.clientWidth * 0.75);
+            screenshotsTrack.scrollBy({ left: direction * step, behavior: 'smooth' });
+        }
+
+        function updateLightboxView() {
+            if (!screenshotUrls.length) return;
+            lightboxImg.src = screenshotUrls[lightboxIndex];
+            lightboxCounter.textContent = `${lightboxIndex + 1} / ${screenshotUrls.length}`;
+
+            const showArrows = screenshotUrls.length > 1;
+            lightboxPrev.classList.toggle('hidden', !showArrows);
+            lightboxNext.classList.toggle('hidden', !showArrows);
+        }
+
+        function openLightbox(index) {
+            lastFocusedElement = document.activeElement;
+            lightboxIndex = index;
+            updateLightboxView();
+            lightboxModal.classList.remove('opacity-0', 'pointer-events-none');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.add('opacity-0', 'pointer-events-none');
+            document.body.classList.remove('overflow-hidden');
+            if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                lastFocusedElement.focus();
+            }
+        }
+
+        function stepLightbox(delta) {
+            if (!screenshotUrls.length) return;
+            lightboxIndex = (lightboxIndex + delta + screenshotUrls.length) % screenshotUrls.length;
+            updateLightboxView();
+        }
+
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) closeLightbox();
+        });
+
+        lightboxModal.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        lightboxModal.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(dx) > 40) {
+                stepLightbox(dx < 0 ? 1 : -1);
+            }
+        }, { passive: true });
+
+        document.addEventListener('keydown', (e) => {
+            const isLightboxOpen = !lightboxModal.classList.contains('pointer-events-none');
+            const isDownloadOpen = !modal.classList.contains('pointer-events-none');
+
+            if (isLightboxOpen) {
+                if (e.key === 'Escape') closeLightbox();
+                else if (e.key === 'ArrowRight') stepLightbox(1);
+                else if (e.key === 'ArrowLeft') stepLightbox(-1);
+            } else if (isDownloadOpen && e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        /* ---------- State & DOM ---------- */
+        let currentLang = 'en';
+        let appVersion = '';
+        let updateData = null;
+        let releasePublishedAt = null;
+        const assetSizes = {}; // filename -> bytes
+
+        let detectedArch = 'universal'; // 'arm64' | 'arm32' | 'x86_64' | 'x86' | 'universal'
+        let detectedModel = '';
+        let isSpecificArchDetected = false;
+
+        const ARCH_LABELS = {
+            universal: 'Universal',
+            arm64: 'ARM64 (v8a)',
+            arm32: 'ARM32 (v7a)',
+            x86_64: 'x86_64',
+            x86: 'x86'
+        };
+
+        const versionEl = document.getElementById('app-version-text');
+        const ctaLabelEl = document.getElementById('cta-download-label');
+        const quickDownloadWrap = document.getElementById('quick-download-wrap');
+        const quickDownloadLink = document.getElementById('quick-download-link');
+        const quickDownloadText = document.getElementById('quick-download-text');
+        const changelogSection = document.getElementById('changelog-section');
+        const changelogListEl = document.getElementById('app-changelog-list');
+        const changelogBadgeEl = document.getElementById('changelog-version-badge');
+        const changelogDateEl = document.getElementById('changelog-date-badge');
+        const detectBanner = document.getElementById('device-detect-banner');
+        const detectText = document.getElementById('device-detect-text');
+
+        function formatBytes(bytes) {
+            if (!bytes || bytes <= 0) return '';
+            const mb = (bytes / (1024 * 1024)).toFixed(1);
+            return currentLang === 'ru' ? `${mb} МБ` : `${mb} MB`;
+        }
+
+        function formatReleaseDate(isoStr) {
+            if (!isoStr) return '';
+            const d = new Date(isoStr);
+            if (Number.isNaN(d.getTime())) return '';
+            return d.toLocaleDateString(currentLang === 'ru' ? 'ru-RU' : 'en-US', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        /* ---------- Device & Architecture Detection ---------- */
+        async function detectDeviceArchitecture() {
+            const ua = navigator.userAgent || '';
+            const platformStr = navigator.platform || '';
+            let isAndroid = /android/i.test(ua);
+            let androidMajorVersion = 0;
+
+            if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
+                try {
+                    const hints = await navigator.userAgentData.getHighEntropyValues([
+                        'architecture', 'bitness', 'model', 'platform', 'platformVersion'
+                    ]);
+
+                    if (hints.platform && hints.platform.toLowerCase() === 'android') {
+                        isAndroid = true;
+                    }
+
+                    if (isAndroid) {
+                        if (hints.model) detectedModel = hints.model.trim();
+                        if (hints.platformVersion) {
+                            androidMajorVersion = parseInt(hints.platformVersion.split('.')[0], 10) || 0;
+                        }
+
+                        const arch = (hints.architecture || '').toLowerCase();
+                        const bits = String(hints.bitness || '');
+
+                        if (arch === 'arm' && bits === '64') {
+                            detectedArch = 'arm64';
+                            isSpecificArchDetected = true;
+                        } else if (arch === 'arm' && bits === '32') {
+                            detectedArch = 'arm32';
+                            isSpecificArchDetected = true;
+                        } else if (arch === 'x86' && bits === '64') {
+                            detectedArch = 'x86_64';
+                            isSpecificArchDetected = true;
+                        } else if (arch === 'x86' && bits === '32') {
+                            detectedArch = 'x86';
+                            isSpecificArchDetected = true;
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            if (isAndroid && !isSpecificArchDetected) {
+                const combined = ua + ' ' + platformStr;
+
+                if (/x86_64|amd64|x64/i.test(combined)) {
+                    detectedArch = 'x86_64';
+                    isSpecificArchDetected = true;
+                } else if (/i686|i386|\bx86\b/i.test(combined)) {
+                    detectedArch = 'x86';
+                    isSpecificArchDetected = true;
+                } else if (/aarch64|arm64/i.test(combined)) {
+                    detectedArch = 'arm64';
+                    isSpecificArchDetected = true;
+                } else if (/armv7|armeabi/i.test(combined)) {
+                    detectedArch = 'arm32';
+                    isSpecificArchDetected = true;
+                }
+            }
+
+            if (isAndroid && !isSpecificArchDetected) {
+                const isTV = /\btv\b|android tv|google tv|bravia|shield|aft[a-z0-9]|mibox|chromecast|sabrina|boreal/i.test(ua + ' ' + detectedModel);
+
+                if (!isTV) {
+                    const isKnownArm64Model = /\b(pixel\s?[2-9]|pixel\s?1\d|pixel\s?fold|pixel\s?tablet|sm-[sfgna]\d|nothing\s|oneplus\s)/i.test(detectedModel);
+                    const hasHighMemory = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory >= 4;
+                    const isModernArmAndroid = androidMajorVersion >= 13 && /arm/i.test(platformStr);
+
+                    if (isKnownArm64Model || hasHighMemory || isModernArmAndroid) {
+                        detectedArch = 'arm64';
+                        isSpecificArchDetected = true;
+                    }
+                }
+            }
+
+            renderArchRecommendation();
+        }
+
+        function renderArchSizes() {
+            document.querySelectorAll('.arch-link').forEach(link => {
+                const filename = link.dataset.filename;
+                const sizeEl = link.querySelector('.arch-size');
+                if (!sizeEl) return;
+
+                const sizeStr = formatBytes(assetSizes[filename]);
+                if (sizeStr) {
+                    sizeEl.textContent = sizeStr;
+                    sizeEl.classList.remove('hidden');
+                } else {
+                    sizeEl.classList.add('hidden');
+                }
+            });
+        }
+
+        function renderArchRecommendation() {
+            const container = document.getElementById('arch-links-container');
+            const links = document.querySelectorAll('.arch-link');
+            const badgeText = isSpecificArchDetected
+                ? (currentLang === 'ru' ? 'Для вас' : 'Your device')
+                : (currentLang === 'ru' ? 'Рекомендуется' : 'Recommended');
+
+            let targetLink = null;
+
+            links.forEach(link => {
+                const isTarget = link.dataset.arch === detectedArch;
+                const title = link.querySelector('.arch-title');
+                const sub = link.querySelector('.arch-sub');
+                const badge = link.querySelector('.arch-badge');
+
+                if (isTarget) {
+                    targetLink = link;
+                    link.classList.remove('p-3', 'bg-white/5', 'border-white/5', 'hover:bg-white/10');
+                    link.classList.add('p-4', 'bg-cyan-500/20', 'border-cyan-500/40', 'hover:bg-cyan-500/30');
+                    title.classList.remove('text-sm', 'text-slate-200');
+                    title.classList.add('text-cyan-50', 'group-hover:text-white');
+                    sub.classList.add('hidden');
+                    badge.textContent = badgeText;
+                    badge.classList.remove('hidden');
+
+                    if (container && container.firstElementChild !== link) {
+                        container.prepend(link);
+                    }
+                } else {
+                    link.classList.remove('p-4', 'bg-cyan-500/20', 'border-cyan-500/40', 'hover:bg-cyan-500/30');
+                    link.classList.add('p-3', 'bg-white/5', 'border-white/5', 'hover:bg-white/10');
+                    title.classList.remove('text-cyan-50', 'group-hover:text-white');
+                    title.classList.add('text-sm', 'text-slate-200');
+                    sub.classList.remove('hidden');
+                    badge.classList.add('hidden');
+                }
+            });
+
+            renderArchSizes();
+
+            if (isSpecificArchDetected || detectedModel) {
+                const archLabel = ARCH_LABELS[detectedArch] || '';
+                const parts = [detectedModel, archLabel].filter(Boolean).join(' · ');
+                const prefix = currentLang === 'ru' ? 'Обнаружено: ' : 'Detected: ';
+                detectText.textContent = prefix + parts;
+                detectBanner.classList.remove('hidden');
+            } else {
+                detectBanner.classList.add('hidden');
+            }
+
+            if (isSpecificArchDetected && targetLink && quickDownloadWrap && quickDownloadLink && quickDownloadText) {
+                const filename = targetLink.dataset.filename;
+                const sizeStr = formatBytes(assetSizes[filename]);
+                const archLabel = ARCH_LABELS[detectedArch] || detectedArch;
+                const suffix = sizeStr ? ` (${sizeStr})` : '';
+                quickDownloadLink.href = targetLink.href;
+                quickDownloadText.textContent = currentLang === 'ru'
+                    ? `Быстрая загрузка для вашего устройства: ${archLabel}${suffix}`
+                    : `Direct download for your device: ${archLabel}${suffix}`;
+                quickDownloadWrap.classList.remove('hidden');
+            } else if (quickDownloadWrap) {
+                quickDownloadWrap.classList.add('hidden');
+            }
+        }
+
+        /* ---------- i18n & Update Info ---------- */
+        function updateVersionText() {
+            if (appVersion) {
+                const prefix = currentLang === 'ru' ? 'Версия ' : 'Version ';
+                versionEl.textContent = prefix + appVersion;
+                ctaLabelEl.textContent = currentLang === 'ru'
+                    ? `Скачать FreizeDNS v${appVersion}`
+                    : `Download FreizeDNS v${appVersion}`;
+            } else {
+                versionEl.textContent = currentLang === 'ru' ? 'Последняя версия' : 'Latest release';
+                ctaLabelEl.textContent = currentLang === 'ru' ? 'Скачать FreizeDNS' : 'Download FreizeDNS';
+            }
+
+            if (releasePublishedAt) {
+                const dateStr = formatReleaseDate(releasePublishedAt);
+                if (dateStr) {
+                    changelogDateEl.textContent = dateStr;
+                    changelogDateEl.classList.remove('hidden');
+                }
+            }
+        }
+
+        function renderChangelog() {
+            if (!updateData) return;
+
+            const text = currentLang === 'ru'
+                ? (updateData.changelog || updateData.changelog_en || '')
+                : (updateData.changelog_en || updateData.changelog || '');
+
+            const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            changelogListEl.innerHTML = '';
+
+            if (lines.length) {
+                lines.forEach(rawLine => {
+                    const isBullet = /^[✓✔•\-*]/.test(rawLine);
+                    const cleanLine = rawLine.replace(/^[✓✔•\-*]\s*/, '');
+                    const li = document.createElement('li');
+                    li.className = 'flex items-start gap-2.5';
+
+                    if (isBullet) {
+                        const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                        icon.setAttribute('class', 'w-4 h-4 text-cyan-400 mt-1 flex-shrink-0');
+                        icon.setAttribute('fill', 'none');
+                        icon.setAttribute('viewBox', '0 0 24 24');
+                        icon.setAttribute('stroke', 'currentColor');
+                        icon.setAttribute('stroke-width', '2.5');
+                        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                        path.setAttribute('stroke-linecap', 'round');
+                        path.setAttribute('stroke-linejoin', 'round');
+                        path.setAttribute('d', 'M5 13l4 4L19 7');
+                        icon.appendChild(path);
+                        li.appendChild(icon);
+                    }
+
+                    const span = document.createElement('span');
+                    span.textContent = cleanLine;
+                    li.appendChild(span);
+                    changelogListEl.appendChild(li);
+                });
+
+                if (updateData.versionName) {
+                    changelogBadgeEl.textContent = 'v' + updateData.versionName;
+                }
+                changelogSection.classList.remove('hidden');
+            } else {
+                changelogSection.classList.add('hidden');
+            }
+        }
+
+        function updateDownloadLinks(apkUrl) {
+            let baseUrl = DEFAULT_RELEASES_BASE_URL;
+            if (apkUrl && typeof apkUrl === 'string') {
+                const lastSlash = apkUrl.lastIndexOf('/');
+                if (lastSlash >= 0) {
+                    baseUrl = apkUrl.substring(0, lastSlash + 1);
+                }
+            }
+
+            document.querySelectorAll('.arch-link').forEach(link => {
+                const filename = link.dataset.filename;
+                if (filename) {
+                    link.href = baseUrl + filename;
+                }
+            });
+        }
+
+        function applyUpdateData(data) {
+            if (!data) return;
+            updateData = data;
+
+            if (data.versionName) {
+                appVersion = data.versionName;
+            }
+            if (data.apkUrl) {
+                updateDownloadLinks(data.apkUrl);
+            }
+
+            updateVersionText();
+            renderChangelog();
+            renderArchRecommendation();
+        }
+
+        async function loadReleaseMetadata(versionName) {
+            if (window.location.protocol === 'file:') return;
+
+            const tagUrl = versionName
+                ? `https://api.github.com/repos/${GITHUB_REPO}/releases/tags/v${encodeURIComponent(versionName)}`
+                : `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
+            const latestUrl = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
+
+            try {
+                let res = await fetch(tagUrl, { cache: 'no-cache' });
+                if (!res.ok && tagUrl !== latestUrl) {
+                    res = await fetch(latestUrl, { cache: 'no-cache' });
+                }
+                if (!res.ok) return;
+
+                const release = await res.json();
+                if (release.published_at) {
+                    releasePublishedAt = release.published_at;
+                }
+                if (Array.isArray(release.assets)) {
+                    release.assets.forEach(asset => {
+                        if (asset && asset.name && typeof asset.size === 'number') {
+                            assetSizes[asset.name] = asset.size;
+                        }
+                    });
+                }
+
+                // Fallback if /update-ng.json did not provide a version
+                if (!appVersion && release.tag_name) {
+                    appVersion = release.tag_name.replace(/^v/i, '');
+                }
+
+                updateVersionText();
+                renderArchRecommendation();
+            } catch (e) {
+                // Silent fallback: links already point to GitHub Releases
+            }
+        }
+
+        function applyLang(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const txt = el.getAttribute('data-' + lang);
+                if (txt !== null) el.textContent = txt;
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            updateVersionText();
+            renderChangelog();
+            renderArchRecommendation();
+            try { localStorage.setItem('freizedns-lang', lang); } catch (e) {}
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            let saved = 'en';
+            try {
+                saved = localStorage.getItem('freizedns-lang')
+                     || (navigator.language && navigator.language.toLowerCase().startsWith('ru') ? 'ru' : 'en');
+            } catch (e) {}
+            applyLang(saved);
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+            });
+
+            detectDeviceArchitecture();
+            loadScreenshots();
+
+            if (window.location.protocol === 'file:') {
+                applyUpdateData(FALLBACK_UPDATE_DATA);
+            } else {
+                const ts = Date.now();
+                fetch(`/update-ng.json?_ts=${ts}`, { cache: 'no-store' })
+                    .then(response => {
+                        if (!response.ok) throw new Error('Network response was not ok');
+                        return response.json();
+                    })
+                    .then(data => {
+                        applyUpdateData(data);
+                        loadReleaseMetadata(data.versionName);
+                    })
+                    .catch(() => {
+                        loadReleaseMetadata('');
+                    });
+            }
+        });
+    </script>
+</body>
+</html>
