@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FreizeDNS — Secure DNS Client</title>
-    <meta name="description" content="A modern, secure, and customizable DNS-over-HTTPS client for Android smartphones, tablets, and Android TV. Encrypt DNS queries, filter apps with a built-in firewall, and block IPv6 leaks without root.">
+    <meta name="description" content="A modern, fast, and customizable DNS-over-HTTPS client for Android smartphones, tablets, and Android TV. Native IPv6 support, DNS filtering, built-in firewall, and real-time diagnostics without root.">
     <meta name="theme-color" content="#050b14">
 
     <!-- Open Graph / Social Preview -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://app.freize.net/">
     <meta property="og:title" content="FreizeDNS — Secure DNS Client for Android &amp; Android TV">
-    <meta property="og:description" content="Encrypted DNS-over-HTTPS (DoH), built-in firewall, IPv6 leak protection, and Android TV support — no root required.">
+    <meta property="og:description" content="Encrypted DNS-over-HTTPS (DoH), native IPv6 support, local &amp; server-side DNS filtering, built-in firewall, and Android TV support — no root required.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="FreizeDNS — Secure DNS Client for Android &amp; Android TV">
-    <meta name="twitter:description" content="Encrypted DNS-over-HTTPS (DoH), built-in firewall, IPv6 leak protection, and Android TV support — no root required.">
+    <meta name="twitter:description" content="Encrypted DNS-over-HTTPS (DoH), native IPv6 support, local &amp; server-side DNS filtering, built-in firewall, and Android TV support — no root required.">
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z'/%3E%3C/svg%3E">
 
@@ -184,9 +184,9 @@
                         Secure DNS Client for Android &amp; Android TV
                     </h2>
                     <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl mx-auto opacity-0 animate-fade-in-up delay-300"
-                       data-en="A modern, secure, and highly customizable DNS client designed for Android smartphones, tablets, and Android TV. FreizeDNS empowers you to take full control of your internet privacy by encrypting your DNS queries, blocking unwanted traffic with a built-in firewall, and preventing IPv6 leaks. Seamlessly manage custom routing rules in real time, block malicious domains using local lists, and enjoy a safer, unrestricted web experience—whether you're on cellular data, public Wi-Fi, or a wide-screen TV."
-                       data-ru="Современный, безопасный и гибко настраиваемый DNS-клиент для смартфонов, планшетов и Android TV. FreizeDNS даёт вам полный контроль над приватностью в интернете: шифрует DNS-запросы, фильтрует доступ приложений через встроенный фаервол и защищает от утечек IPv6. Управляйте правилами маршрутизации в реальном времени, блокируйте вредоносные домены с помощью локальных списков и пользуйтесь безопасным интернетом без ограничений — в мобильной сети, в общественном Wi-Fi и на большом экране.">
-                        A modern, secure, and highly customizable DNS client designed for Android smartphones, tablets, and Android TV. FreizeDNS empowers you to take full control of your internet privacy by encrypting your DNS queries, blocking unwanted traffic with a built-in firewall, and preventing IPv6 leaks. Seamlessly manage custom routing rules in real time, block malicious domains using local lists, and enjoy a safer, unrestricted web experience—whether you're on cellular data, public Wi-Fi, or a wide-screen TV.
+                       data-en="A modern, fast, and customizable DNS client designed for Android smartphones, tablets, and Android TV. FreizeDNS encrypts your DNS queries over DoH with resilient fallback, supports native IPv6, blocks ads and trackers locally or server-side, and protects against network stalls. Monitor live ping and traffic charts, control per-app access with a built-in firewall, and stay safe across cellular networks, public Wi-Fi, and big-screen TVs."
+                       data-ru="Современный, быстрый и гибко настраиваемый DNS-клиент для смартфонов, планшетов и Android TV. FreizeDNS шифрует DNS-запросы по протоколу DoH с резервным резолвером, поддерживает полноценный IPv6, блокирует рекламу и трекеры локально или на сервере и автоматически защищает от сетевых зависаний. Отслеживайте пинг и трафик на графиках в реальном времени, управляйте доступом приложений через встроенный фаервол и пользуйтесь стабильным интернетом в мобильной сети, общественном Wi-Fi и на большом экране.">
+                        A modern, fast, and customizable DNS client designed for Android smartphones, tablets, and Android TV. FreizeDNS encrypts your DNS queries over DoH with resilient fallback, supports native IPv6, blocks ads and trackers locally or server-side, and protects against network stalls. Monitor live ping and traffic charts, control per-app access with a built-in firewall, and stay safe across cellular networks, public Wi-Fi, and big-screen TVs.
                     </p>
 
                     <!-- Badges -->
@@ -214,23 +214,27 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10 opacity-0 animate-fade-in-up delay-400">
                     <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
                         <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-                        <span class="text-sm text-slate-300" data-en="Encrypted DoH protocol" data-ru="Зашифрованный протокол DoH">Encrypted DoH protocol</span>
+                        <span class="text-sm text-slate-300" data-en="Encrypted DoH &amp; fallback resolver" data-ru="Шифрование DoH и резервный резолвер">Encrypted DoH &amp; fallback resolver</span>
                     </div>
                     <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
                         <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-                        <span class="text-sm text-slate-300" data-en="Android TV & Google TV support" data-ru="Поддержка Android TV и Google TV">Android TV &amp; Google TV support</span>
+                        <span class="text-sm text-slate-300" data-en="Native IPv6 &amp; optional IPv6 blocking" data-ru="Нативный IPv6 и опция блокировки">Native IPv6 &amp; optional IPv6 blocking</span>
                     </div>
                     <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
                         <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-                        <span class="text-sm text-slate-300" data-en="Adaptive UI for wide screens" data-ru="Адаптивный интерфейс под широкие экраны">Adaptive UI for wide screens</span>
+                        <span class="text-sm text-slate-300" data-en="Local &amp; server-side DNS filtering" data-ru="Локальная и серверная DNS-фильтрация">Local &amp; server-side DNS filtering</span>
                     </div>
                     <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
                         <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-                        <span class="text-sm text-slate-300" data-en="Built-in firewall & app exclusions" data-ru="Встроенный фаервол и исключения приложений">Built-in firewall &amp; app exclusions</span>
+                        <span class="text-sm text-slate-300" data-en="Live ping, traffic charts &amp; GeoIP" data-ru="Графики пинга, трафика и GeoIP">Live ping, traffic charts &amp; GeoIP</span>
                     </div>
                     <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
                         <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-                        <span class="text-sm text-slate-300" data-en="IPv6 blocking & leak protection" data-ru="Блокировка IPv6 и защита от утечек">IPv6 blocking &amp; leak protection</span>
+                        <span class="text-sm text-slate-300" data-en="Cloudflare stall &amp; freeze recovery" data-ru="Автозащита от зависаний Cloudflare">Cloudflare stall &amp; freeze recovery</span>
+                    </div>
+                    <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
+                        <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                        <span class="text-sm text-slate-300" data-en="Built-in firewall &amp; app exclusions" data-ru="Встроенный фаервол и исключения приложений">Built-in firewall &amp; app exclusions</span>
                     </div>
                     <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
                         <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
@@ -238,19 +242,15 @@
                     </div>
                     <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
                         <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-                        <span class="text-sm text-slate-300" data-en="Support for authorization" data-ru="Поддержка авторизации">Support for authorization</span>
+                        <span class="text-sm text-slate-300" data-en="One-tap Freize ID linking via Telegram" data-ru="Быстрая привязка Freize ID через Telegram">One-tap Freize ID linking via Telegram</span>
                     </div>
                     <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
                         <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-                        <span class="text-sm text-slate-300" data-en="Local processing of DNS lists" data-ru="Локальная обработка DNS-списков">Local processing of DNS lists</span>
+                        <span class="text-sm text-slate-300" data-en="Android TV &amp; Google TV D-pad UI" data-ru="Интерфейс Android TV и управление с пульта">Android TV &amp; Google TV D-pad UI</span>
                     </div>
                     <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
                         <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-                        <span class="text-sm text-slate-300" data-en="Automatic update checks" data-ru="Автоматическая проверка обновлений">Automatic update checks</span>
-                    </div>
-                    <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:bg-white/10 transition-colors duration-300">
-                        <svg class="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-                        <span class="text-sm text-slate-300" data-en="English & Russian languages" data-ru="Английский и русский языки">English &amp; Russian languages</span>
+                        <span class="text-sm text-slate-300" data-en="DNS cache, console &amp; diagnostics" data-ru="Кэш DNS, консоль и диагностика">DNS cache, console &amp; diagnostics</span>
                     </div>
                 </div>
 
@@ -335,9 +335,21 @@
                                 <svg class="w-5 h-5 transition-transform duration-300 group-open:-rotate-180 text-slate-400 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                             </summary>
                             <div class="px-4 pb-4 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3"
-                                 data-en="Android requires apps to create a local VPN interface in order to intercept DNS requests, block IPv6 leaks, and run the built-in firewall without root. Your regular traffic is not routed through a remote VPN server—only your DNS queries are encrypted."
-                                 data-ru="Android требует создавать локальный VPN-интерфейс, чтобы перехватывать DNS-запросы, блокировать IPv6 и фильтровать трафик фаерволом без root-прав. Ваш обычный трафик не отправляется на сторонние VPN-серверы — шифруются только DNS-запросы.">
-                                Android requires apps to create a local VPN interface in order to intercept DNS requests, block IPv6 leaks, and run the built-in firewall without root. Your regular traffic is not routed through a remote VPN server—only your DNS queries are encrypted.
+                                 data-en="Android requires apps to create a local VPN interface in order to intercept DNS requests, manage IPv6 routing, and run the built-in firewall without root. Your regular traffic is not sent through a remote VPN server—only your DNS queries are encrypted."
+                                 data-ru="Android требует создавать локальный VPN-интерфейс, чтобы перехватывать DNS-запросы, управлять маршрутизацией IPv6 и фильтровать трафик фаерволом без root-прав. Ваш обычный трафик не отправляется на сторонние VPN-серверы — шифруются только DNS-запросы.">
+                                Android requires apps to create a local VPN interface in order to intercept DNS requests, manage IPv6 routing, and run the built-in firewall without root. Your regular traffic is not sent through a remote VPN server—only your DNS queries are encrypted.
+                            </div>
+                        </details>
+
+                        <details class="group bg-white/5 border border-white/5 rounded-xl [&_summary::-webkit-details-marker]:hidden">
+                            <summary class="flex cursor-pointer items-center justify-between p-4 text-sm font-medium text-slate-200 hover:text-cyan-400 transition-colors">
+                                <span data-en="Does FreizeDNS support IPv6?" data-ru="Поддерживает ли FreizeDNS протокол IPv6?">Does FreizeDNS support IPv6?</span>
+                                <svg class="w-5 h-5 transition-transform duration-300 group-open:-rotate-180 text-slate-400 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </summary>
+                            <div class="px-4 pb-4 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3"
+                                 data-en="Yes. FreizeDNS works natively over both IPv4 and IPv6 by default and includes GeoIP country detection for IPv6 addresses. If a specific network has unstable IPv6, you can toggle «Block IPv6» in settings at any time."
+                                 data-ru="Да. FreizeDNS по умолчанию полноценно работает через IPv4 и IPv6 и поддерживает определение стран (GeoIP) для IPv6-адресов. Если в конкретной сети возникают проблемы с IPv6, в настройках можно в любой момент включить опцию «Блокировать IPv6».">
+                                Yes. FreizeDNS works natively over both IPv4 and IPv6 by default and includes GeoIP country detection for IPv6 addresses. If a specific network has unstable IPv6, you can toggle «Block IPv6» in settings at any time.
                             </div>
                         </details>
 
@@ -347,9 +359,9 @@
                                 <svg class="w-5 h-5 transition-transform duration-300 group-open:-rotate-180 text-slate-400 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                             </summary>
                             <div class="px-4 pb-4 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3"
-                                 data-en="Download the Universal APK (or ARM32 for older TV boxes) and transfer it to your TV via a USB drive, Send Files to TV, or a TV browser/Downloader app. The interface automatically adapts to wide screens and remote control navigation."
-                                 data-ru="Скачайте Universal APK (или ARM32 для старых ТВ-приставок) и перенесите файл на телевизор через флешку, приложение Send Files to TV или браузер/Downloader на ТВ. Интерфейс автоматически подстраивается под широкий экран и управление с пульта.">
-                                Download the Universal APK (or ARM32 for older TV boxes) and transfer it to your TV via a USB drive, Send Files to TV, or a TV browser/Downloader app. The interface automatically adapts to wide screens and remote control navigation.
+                                 data-en="Download the Universal APK (or ARM32 for older TV boxes) and transfer it to your TV via a USB drive, Send Files to TV, or a TV browser/Downloader app. The interface automatically adapts to wide screens and remote control (D-pad) navigation."
+                                 data-ru="Скачайте Universal APK (или ARM32 для старых ТВ-приставок) и перенесите файл на телевизор через флешку, приложение Send Files to TV или браузер/Downloader на ТВ. Интерфейс автоматически подстраивается под широкий экран и удобное управление с пульта.">
+                                Download the Universal APK (or ARM32 for older TV boxes) and transfer it to your TV via a USB drive, Send Files to TV, or a TV browser/Downloader app. The interface automatically adapts to wide screens and remote control (D-pad) navigation.
                             </div>
                         </details>
 
@@ -371,9 +383,9 @@
                                 <svg class="w-5 h-5 transition-transform duration-300 group-open:-rotate-180 text-slate-400 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                             </summary>
                             <div class="px-4 pb-4 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3"
-                                 data-en="Basic encrypted DNS protection works immediately without an account. Entering your Freize ID unlocks all additional features and personalized server settings."
-                                 data-ru="Базовая защита DNS работает сразу без регистрации. Ввод Freize ID открывает доступ ко всем дополнительным функциям и персональным настройкам.">
-                                Basic encrypted DNS protection works immediately without an account. Entering your Freize ID unlocks all additional features and personalized server settings.
+                                 data-en="Basic encrypted DoH protection works immediately without an account. You can link your Freize ID in one tap via Telegram or enter it manually to unlock personalized server settings and server-side filtering."
+                                 data-ru="Базовая защита DNS работает сразу без регистрации. Вы можете привязать Freize ID в один клик через Telegram или ввести вручную — это открывает персональные настройки и серверную фильтрацию.">
+                                Basic encrypted DoH protection works immediately without an account. You can link your Freize ID in one tap via Telegram or enter it manually to unlock personalized server settings and server-side filtering.
                             </div>
                         </details>
 
@@ -383,9 +395,9 @@
                                 <svg class="w-5 h-5 transition-transform duration-300 group-open:-rotate-180 text-slate-400 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                             </summary>
                             <div class="px-4 pb-4 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3"
-                                 data-en="Yes. The built-in firewall lets you control internet access per app or exclude apps from DNS filtering, and Trusted Wi-Fi automatically pauses FreizeDNS when you connect to your home network."
+                                 data-en="Yes. The built-in firewall lets you control internet access per app or exclude apps from DNS routing, and Trusted Wi-Fi automatically pauses FreizeDNS when you connect to your home network."
                                  data-ru="Да. Встроенный фаервол позволяет ограничивать доступ в сеть для выбранных приложений или исключать их из фильтрации, а функция доверенного Wi-Fi автоматически приостанавливает работу при подключении к вашей домашней сети.">
-                                Yes. The built-in firewall lets you control internet access per app or exclude apps from DNS filtering, and Trusted Wi-Fi automatically pauses FreizeDNS when you connect to your home network.
+                                Yes. The built-in firewall lets you control internet access per app or exclude apps from DNS routing, and Trusted Wi-Fi automatically pauses FreizeDNS when you connect to your home network.
                             </div>
                         </details>
 
@@ -395,9 +407,9 @@
                                 <svg class="w-5 h-5 transition-transform duration-300 group-open:-rotate-180 text-slate-400 flex-shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                             </summary>
                             <div class="px-4 pb-4 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3"
-                                 data-en="The application is highly optimized and written natively. It consumes a negligible amount of battery and runs efficiently in the background."
-                                 data-ru="Приложение тщательно оптимизировано и написано нативно. Оно потребляет минимум заряда и эффективно работает в фоне.">
-                                The application is highly optimized and written natively. It consumes a negligible amount of battery and runs efficiently in the background.
+                                 data-en="The network engine and UI charts are written natively with minimal memory and CPU overhead, so FreizeDNS consumes negligible battery while running continuously in the background."
+                                 data-ru="Сетевое ядро и графики интерфейса написаны нативно с минимальной нагрузкой на память и процессор, поэтому FreizeDNS практически не расходует заряд батареи при постоянной работе в фоне.">
+                                The network engine and UI charts are written natively with minimal memory and CPU overhead, so FreizeDNS consumes negligible battery while running continuously in the background.
                             </div>
                         </details>
                     </div>
