@@ -1,7 +1,7 @@
 {
-  "versionCode": 110,
+  "versionCode": 111,
   "versionName": "1.8.9",
-  "changelog": "✓ Приносим извинения за ошибку в предыдущем обновлении. Исправления найденных багов связанных с адресацией CF.",
-  "changelog_en": "✓ We apologize for any issues and inconvenience caused by the previous update. Fixes for identified bugs related to CF addressing.",
+  "changelog": "✓ Устранена гонка состояний при быстром переключении между Wi-Fi и мобильной сетью.\n✓ Обновлена карточка телеметрии прокси для Telegram (график скорости, режим и распределение маршрутов), а также упрощена структура настроек.\n✓ Добавлен встроенный резерв адресов серверов Telegram с автоматическим откатом при пустых или некорректных полях.\n✓ Убраны устаревшие опции и избыточные фоновые перезапуски.",
+  "changelog_en": "✓ Fixed a state race condition during rapid Wi-Fi and mobile network switching.\n✓ Updated the Telegram proxy telemetry card (live speed chart, active mode, and route breakdown) and simplified the settings layout.\n✓ Added built-in fallback server addresses for Telegram with automatic fallback on empty or invalid input.\n✓ Removed legacy options and redundant background restarts.",
   "apkUrl": "https://github.com/freize/freize-dns/releases/download/v1.8.9/FreizeDNS-universal-release.apk"
 }
