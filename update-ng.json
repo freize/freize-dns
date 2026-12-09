@@ -1,7 +1,7 @@
 {
-  "versionCode": 109,
-  "versionName": "1.8.8",
-  "changelog": "✓ Исправления найденных багов связанных с адресацией CF.",
-  "changelog_en": "✓ Fixes for identified bugs related to CF addressing.",
-  "apkUrl": "https://github.com/freize/freize-dns/releases/download/v1.8.8/FreizeDNS-universal-release.apk"
+  "versionCode": 110,
+  "versionName": "1.8.9",
+  "changelog": "✓ Приносим извинения за ошибку в предыдущем обновлении. Исправления найденных багов связанных с адресацией CF.",
+  "changelog_en": "✓ We apologize for any issues and inconvenience caused by the previous update. Fixes for identified bugs related to CF addressing.",
+  "apkUrl": "https://github.com/freize/freize-dns/releases/download/v1.8.9/FreizeDNS-universal-release.apk"
 }
