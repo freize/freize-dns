@@ -1,7 +1,7 @@
 {
-  "versionCode": 112,
-  "versionName": "2.0.0",
+  "versionCode": 113,
+  "versionName": "2.0.1",
   "changelog": "✓ Добавлено полноценное управление серверной учёткой Freize ID прямо из приложения (режимы фильтрации «Фильтры / Семейный / Выкл.», просмотр и копирование DoH/DoT, ротация Freize ID и переход в веб-кабинет).\n✓ Добавлено управление персональными правилами на сервере (до 500 правил): добавление и удаление доменов, поиск, очистка и безопасный массовый импорт списком, из .txt файла или по публичной ссылке URL.\n✓ В консоли DNS-запросов для подключённых по Freize ID добавлены быстрые серверные правила разрешить/заблокировать для домена.\n✓ Синхронизировано взаимодействие с серверным API v2 (HMAC-SHA256 подписи, анти-повтор nonce и защита от злоупотреблений).",
   "changelog_en": "✓ Added full Freize ID server-account management directly inside the app (Filtered / Family / Off server modes, DoH/DoT endpoint copy, Freize ID rotation, and web cabinet access).\n✓ Added personal server rule management (up to 500 rules): per-domain allow/deny rules, search, clear all, and validated bulk import via text paste, .txt file, or public URL.\n✓ Added quick server allow/deny rule actions directly in the DNS console domain sheet when connected via Freize ID.\n✓ Synchronized client integration with server API v2 (HMAC-SHA256 signing, anti-replay nonces, and abuse protections).",
-  "apkUrl": "https://github.com/freize/freize-dns/releases/download/v2.0.0/FreizeDNS-universal-release.apk"
+  "apkUrl": "https://github.com/freize/freize-dns/releases/download/v2.0.1/FreizeDNS-universal-release.apk"
 }
