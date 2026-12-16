@@ -6,28 +6,28 @@
     "protocolVersion": 1,
     "coreTag": "v26.12.11",
     "apkUrl": "https://github.com/freize/freize-dns/releases/download/plagin1-v1.0.0/plagin1-universal-release.apk",
-    "sha256": "d937916dfd430950a8ca8b29778e18a68caf1fb0bab938f23ec1cff32d17e254",
-    "size": 140597774,
+    "sha256": "68975871e4af000ae2830493bcbd7896d0a4aad66c8facf0f818ba1f4feb2210",
+    "size": 140722805,
     "abiApks": {
       "arm64-v8a": {
         "url": "https://github.com/freize/freize-dns/releases/download/plagin1-v1.0.0/plagin1-arm64-v8a-release.apk",
-        "sha256": "c20a6ae436422c13a40d8417734e039ab08b181ff5b40772b62d16fa6eeedae5",
-        "size": 34920512
+        "sha256": "9e743f1b28cb1b32970526165d24c0c682de305fb695e3f8dc0d1cfa8a0a85c2",
+        "size": 34946590
       },
       "armeabi-v7a": {
         "url": "https://github.com/freize/freize-dns/releases/download/plagin1-v1.0.0/plagin1-armeabi-v7a-release.apk",
-        "sha256": "b1b6172cc25d3be272a4f3cbd47dae5ce89c404f899829cf89818fd71f6f8780",
-        "size": 34215512
+        "sha256": "acc1f2fad1c3692363dbc8dd3857b550224515e2ed81e2b232aefcc24240e36c",
+        "size": 34244080
       },
       "x86": {
         "url": "https://github.com/freize/freize-dns/releases/download/plagin1-v1.0.0/plagin1-x86-release.apk",
-        "sha256": "1c3937acc4020f785accfbf72dbaced4db5e0b51031047cbc15a8183a06e9d5a",
-        "size": 34190464
+        "sha256": "224754c38ef9d7a242bcc84caf20d83eec31f67cba01f3027cce73b1078b094f",
+        "size": 34216827
       },
       "x86_64": {
         "url": "https://github.com/freize/freize-dns/releases/download/plagin1-v1.0.0/plagin1-x86_64-release.apk",
-        "sha256": "9bd8a55e8316150d873a9fca5cb96894cca052e09396d5972530d5854123764e",
-        "size": 37378104
+        "sha256": "e4f7cdd95721550b71e66460d4ff259b8f8442461d15d9fdedd83fd01ff28d48",
+        "size": 37404822
       }
     }
   }
