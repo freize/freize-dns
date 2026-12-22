@@ -1,7 +1,7 @@
 {
-  "versionCode": 120,
-  "versionName": "2.3.3",
-  "changelog": "✓ Светлая тема, стили фона и синхронизация палитры с виджетами.\n✓ Обновлённый журнал запросов: поиск, фильтры и плавный скролл.\n✓ IPv6 Guard (AAAA) и динамические списки фильтрации с сервера.\n✓ Модульные плагины, каналы «Релиз / Бета» и обмен по QR/ссылке.\n✓ Быстрая плитка, автоматизация и улучшения экранов и меню.",
-  "changelog_en": "✓ Light theme, background styles, and synced widget palettes.\n✓ Redesigned query log with search, filters, and smooth scrolling.\n✓ IPv6 Guard (AAAA) and dynamic server filter lists sync.\n✓ Modular plugins, Release/Beta channels, and QR/link sharing.\n✓ Quick Settings tile, automation, and UI polish across dialogs.",
-  "apkUrl": "https://github.com/freize/freize-dns/releases/download/v2.3.3/FreizeDNS-universal-release.apk"
+  "versionCode": 121,
+  "versionName": "2.3.4",
+  "changelog": "✓ Повышена стабильность соединений и точность маршрутизации трафика.\n✓ Улучшено восстановление после смены сети и сброса устаревших сессий.\n✓ Устранены лишние повторные переключения и мелкие ошибки.",
+  "changelog_en": "✓ Improved connection stability and traffic routing accuracy.\n✓ Enhanced recovery across network switches with cleaner session resets.\n✓ Eliminated redundant reconnect loops and minor bug fixes.",
+  "apkUrl": "https://github.com/freize/freize-dns/releases/download/v2.3.4/FreizeDNS-universal-release.apk"
 }
