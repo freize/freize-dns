@@ -1,7 +1,7 @@
 {
-  "versionCode": 121,
-  "versionName": "2.3.4",
-  "changelog": "✓ Повышена стабильность соединений и точность маршрутизации трафика.\n✓ Улучшено восстановление после смены сети и сброса устаревших сессий.\n✓ Устранены лишние повторные переключения и мелкие ошибки.",
-  "changelog_en": "✓ Improved connection stability and traffic routing accuracy.\n✓ Enhanced recovery across network switches with cleaner session resets.\n✓ Eliminated redundant reconnect loops and minor bug fixes.",
-  "apkUrl": "https://github.com/freize/freize-dns/releases/download/v2.3.4/FreizeDNS-universal-release.apk"
+  "versionCode": 122,
+  "versionName": "2.3.5",
+  "changelog": "✓ Добавлен выбор протокола DNS: Авто, DoH и DoT (с автоматическим переключением при сбоях).\n✓ Добавлена поддержка своих DoT-серверов (tls://) и умная вставка адресов в настройках и при первичной настройке.\n✓ Улучшена отказоустойчивость DNS: динамический кэш bootstrap-адресов и автоматическое переключение на резервные узлы.\n✓ Добавлено уведомление и баннер при отключённом доступе к профилю Freize ID.\n✓ Устранены возможные зависания (ANR) главного экрана — проверки состояния сети вынесены в фон.",
+  "changelog_en": "✓ Added DNS protocol selection: Auto, DoH, and DoT (with automatic failover).\n✓ Added support for custom DoT servers (tls://) and smart address pasting in Settings and initial setup.\n✓ Improved DNS resilience with dynamic bootstrap IP caching and automatic fallback across servers.\n✓ Added an alert banner and notification when a Freize ID account is disabled.\n✓ Eliminated potential home screen ANRs by moving network state checks off the main thread.",
+  "apkUrl": "https://github.com/freize/freize-dns/releases/download/v2.3.5/FreizeDNS-universal-release.apk"
 }
