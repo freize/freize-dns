@@ -1,7 +1,7 @@
 {
-  "versionCode": 122,
-  "versionName": "2.3.5",
-  "changelog": "✓ Добавлен выбор протокола DNS: Авто, DoH и DoT (с автоматическим переключением при сбоях).\n✓ Добавлена поддержка своих DoT-серверов (tls://) и умная вставка адресов в настройках и при первичной настройке.\n✓ Улучшена отказоустойчивость DNS: динамический кэш bootstrap-адресов и автоматическое переключение на резервные узлы.\n✓ Добавлено уведомление и баннер при отключённом доступе к профилю Freize ID.\n✓ Устранены возможные зависания (ANR) главного экрана — проверки состояния сети вынесены в фон.",
-  "changelog_en": "✓ Added DNS protocol selection: Auto, DoH, and DoT (with automatic failover).\n✓ Added support for custom DoT servers (tls://) and smart address pasting in Settings and initial setup.\n✓ Improved DNS resilience with dynamic bootstrap IP caching and automatic fallback across servers.\n✓ Added an alert banner and notification when a Freize ID account is disabled.\n✓ Eliminated potential home screen ANRs by moving network state checks off the main thread.",
-  "apkUrl": "https://github.com/freize/freize-dns/releases/download/v2.3.5/FreizeDNS-universal-release.apk"
+  "versionCode": 123,
+  "versionName": "2.4.0",
+  "changelog": "✓ Добавлена поддержка DoQ (quic://) и DoH3 (h3://) с переключателем режимов Авто / DoH3 / DoQ / DoT / DoH и автоматическим откатом.\n✓ Добавлено кэширование недоступных протоколов по сети для мгновенного переподключения и обновлён парсинг своих адресов DNS.\n✓ Улучшена стабильность DoT, прогрев сессии при запуске и смене сети, а также совместимость маршрутизации с Freize DNS (no-rewrite).\n✓ Добавлена коррекция рассинхрона времени для API и исключение системных проверок captive portal.\n✓ Полировка интерфейса: плавная анимация переключателей, свайп уведомлений на главном экране и мягкое затухание списков в шторках.",
+  "changelog_en": "✓ Added DoQ (quic://) and DoH3 (h3://) support with an Auto / DoH3 / DoQ / DoT / DoH mode switcher and automatic fallback.\n✓ Added per-network negative caching for unavailable transports for instant reconnects and updated custom DNS URL parsing.\n✓ Improved DoT stability, session warm-up on start and network switches, and routing compatibility with Freize DNS (no-rewrite).\n✓ Added API clock-skew sync and captive-portal package exclusion.\n✓ UI polish: animated segmented toggle indicator, swipeable home alerts, and smooth vertical fading edges in scrollable sheets.",
+  "apkUrl": "https://github.com/freize/freize-dns/releases/download/v2.4.0/FreizeDNS-universal-release.apk"
 }
