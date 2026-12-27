@@ -3,7 +3,7 @@
   "versionName": "2.5.1",
   "channel": "beta",
   "prerelease": true,
-  "changelog": "✓ Добавлена явная настройка поддерживаемых протоколов для DNS-серверов с синхронизацией интерфейса настроек.\n✓ Улучшена работа с дополнительными модулями: отображение фактической версии установленных APK, защита и подсказка об установке при отсутствии модуля в настройках DPI.\n✓ Улучшена стабильность вспомогательных режимов подключения: корректная маршрутизация, устойчивая работа в сетях с фильтрацией и живой график скорости на главной карточке.",
-  "changelog_en": "✓ Added explicit protocol capability configuration for DNS servers with synchronized settings UI.\n✓ Improved add-on module handling: accurate installed APK version badges, missing-module banner, and guided install prompt in DPI settings.\n✓ Improved auxiliary connection mode reliability: better routing, resilience on filtered networks, and live traffic graph rendering on the main proxy card.",
+  "changelog": "✓ Добавлена явная настройка поддерживаемых протоколов для DNS-серверов с синхронизацией интерфейса настроек.\n✓ Улучшена работа с дополнительными модулями: отображение фактической версии установленных APK, защита и подсказка об установке при отсутствии модуля в настройках.\n✓ Улучшена стабильность вспомогательных режимов подключения: корректная маршрутизация, устойчивая работа в сетях с фильтрацией и живой график скорости на главной карточке.",
+  "changelog_en": "✓ Added explicit protocol capability configuration for DNS servers with synchronized settings UI.\n✓ Improved add-on module handling: accurate installed APK version badges, missing-module banner, and guided install prompt in settings.\n✓ Improved auxiliary connection mode reliability: better routing, resilience on filtered networks, and live traffic graph rendering on the main proxy card.",
   "apkUrl": "https://github.com/freize/freize-dns/releases/download/v2.5.1/FreizeDNS-universal-release.apk"
 }
