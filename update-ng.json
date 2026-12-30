@@ -1,7 +1,7 @@
 {
-  "versionCode": 125,
-  "versionName": "2.5.1",
-  "changelog": "✓ Добавлена поддержка DoQ (quic://) и DoH3 (h3://) с переключателем режимов Авто / DoH3 / DoQ / DoT / DoH, автоматическим откатом и явной настройкой поддерживаемых протоколов для DNS-серверов.\n✓ Добавлено кэширование недоступных протоколов по сети для быстрого переподключения, улучшена стабильность DoT (сброс зависших сокетов, повтор при таймауте и прогрев соединения) и обновлён парсинг своих DNS-адресов.\n✓ Усилена безопасность и стабильность: ограничение размера ответов DoH/DoH3, исправлены состояния гонки UDP, отключено авторезервирование Android, усилена работа виджетов и токенов автоматизации.\n✓ Добавлена коррекция рассинхрона времени при запросах к API и исключение системных проверок captive portal.\n✓ Обновлён интерфейс: плавная анимация переключателей, свайп уведомлений на главном экране, мягкое затухание списков в шторках и кнопка повторного запуска первоначальной настройки.",
-  "changelog_en": "✓ Added DoQ (quic://) and DoH3 (h3://) support with an Auto / DoH3 / DoQ / DoT / DoH mode switcher, automatic fallback, and explicit per-server protocol capability configuration.\n✓ Added per-network caching of unavailable transports for faster reconnects, improved DoT stability (stalled socket drop, timeout retry, and connection warm-up), and updated custom DNS URL parsing.\n✓ Hardened security and stability: bounded DoH/DoH3 response reads, fixed UDP race conditions, disabled Android auto backup, and tightened widgets and automation token handling.\n✓ Added API clock-skew sync and captive-portal package exclusion.\n✓ UI polish: animated segmented toggle indicator, swipeable home alerts, smooth vertical fading edges in scrollable sheets, and a replay initial setup option in Settings.",
-  "apkUrl": "https://github.com/freize/freize-dns/releases/download/v2.5.1/FreizeDNS-universal-release.apk"
+  "versionCode": 126,
+  "versionName": "2.5.2",
+  "changelog": "✓ Исправлены ошибки и повышена общая стабильность работы приложения.",
+  "changelog_en": "✓ Bug fixes and overall stability improvements.",
+  "apkUrl": "https://github.com/freize/freize-dns/releases/download/v2.5.2/FreizeDNS-universal-release.apk"
 }
