@@ -1,0 +1,16 @@
+{
+  "version": "0.1.0-beta.1",
+  "tag": "win-v0.1.0-beta.1",
+  "channel": "beta",
+  "prerelease": true,
+  "publishedAt": "2027-01-01T21:26:56Z",
+  "downloadUrl": "https://github.com/freize/freize-dns/releases/download/win-v0.1.0-beta.1/FreizeDNS-windows-amd64.exe",
+  "sha256": "5f66f9f9f95a96ad7e1b455d587e2bf9c5127ace9e63f9fa103e5108e590c2ff",
+  "sizeBytes": 13042176,
+  "signature": "pCIolXbLnJMkt1UDw1pEkXEJnGb/nJNQtdVF8p9B1evvUB96YBcsmDzGjeKv7G3aF+RV/mV2Og4aWjHQ+io4AA==",
+  "installerUrl": "https://github.com/freize/freize-dns/releases/download/win-v0.1.0-beta.1/FreizeDNS-Setup-0.1.0-beta.1.exe",
+  "installerSha256": "8fa73128665dcd5ede83ae462bc9c429f211e23662ca6d92a74d8539492df62a",
+  "installerSizeBytes": 5864755,
+  "changelog": "✓ Первая тестовая версия FreizeDNS для Windows.\n✓ Защита DNS (DoH / DoT / DoQ), локальные и серверные фильтры, журнал запросов с флагами стран.\n✓ Настраиваемые виджеты, цветовые палитры оформления и поддержка режима компактного/большого окна.\n✓ Автоматическое обновление с проверкой SHA-256 и криптоподписи Ed25519.",
+  "changelog_en": "✓ First test release of FreizeDNS for Windows.\n✓ Encrypted DNS (DoH / DoT / DoQ), local and server filters, query log with country flags.\n✓ Customizable widgets, color themes, and compact/full window modes.\n✓ Automatic updates with SHA-256 and Ed25519 signature verification."
+}
